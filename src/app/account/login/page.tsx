@@ -1,5 +1,7 @@
-import { Alert, Button, Container, Paper, Text, TextInput, Title } from '@mantine/core';
+import { Alert, Button, Container, Mark, TextInput, Title } from '@mantine/core';
+import { Block } from '@/ui/Block/Block';
 import { login } from './actions';
+import css from './login.module.css';
 
 export default async function LoginPage({
   searchParams,
@@ -10,13 +12,13 @@ export default async function LoginPage({
 
   return (
     <Container size='xs' mt={100}>
-      <Paper radius='md' p='xl' withBorder>
-        <Title order={2} ta='center' mb='xs'>
-          Supabase + React
+      <Block radius='md' p='xl'>
+        <Title order={1} className={css.title} ta='center' mb='xs'>
+          Get lost in the{'  '}
+          <Mark color='#78866b' fs='italic'>
+            Jungle
+          </Mark>
         </Title>
-        <Text c='dimmed' size='sm' ta='center' mb='lg'>
-          Sign in via magic link with your email below
-        </Text>
 
         {message && (
           <Alert color={message.includes('Check email') ? 'green' : 'red'} mb='lg'>
@@ -28,16 +30,17 @@ export default async function LoginPage({
           <TextInput
             label='Email'
             name='email'
+            className={css.input}
             placeholder='Your email'
             required
             type='email'
             mb='md'
           />
-          <Button fullWidth type='submit'>
-            Send magic link
+          <Button bg={'oklch(0.6009 0.043 129.98)'} fullWidth type='submit'>
+            Get Subscription
           </Button>
         </form>
-      </Paper>
+      </Block>
     </Container>
   );
 }

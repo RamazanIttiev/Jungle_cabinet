@@ -1,7 +1,7 @@
 'use client';
 
-import { Container, Grid, Input, Stack, Text, TextInput } from '@mantine/core';
-import { IconArrowRight, IconCheck, IconMail, IconWifi } from '@tabler/icons-react';
+import { Grid, Input, Stack, Text, TextInput } from '@mantine/core';
+import { IconArrowRight, IconCheck, IconMail } from '@tabler/icons-react';
 import { useRouter } from 'next/navigation';
 import { type FormEvent, useState } from 'react';
 import { createUser } from '@/api/createUser';
@@ -61,7 +61,7 @@ export default function GetSubscription() {
   ];
 
   return (
-    <Container component={'form'} size='lg' mt='xl'>
+    <form className={styles.form}>
       <Grid
         type='container'
         breakpoints={{
@@ -75,16 +75,18 @@ export default function GetSubscription() {
         <Grid.Col span={{ base: 12, md: 7, lg: 3 }}>
           <Block>
             <Stack gap='xs'>
-              <Text size='sm' c='dimmed' fw={500}>
+              <Text size='md' fw={500}>
                 Enter the email for your JungleVPN account
               </Text>
               <TextInput
                 type='email'
-                size='lg'
+                size='md'
                 placeholder='example@gmail.com'
                 error={error}
                 value={email}
                 required
+                inputWrapperOrder={['label', 'input', 'error', 'description']}
+                description={'Needed to manage your subscription'}
                 rightSection={
                   email !== '' ? <Input.ClearButton onClick={() => setEmail('')} /> : undefined
                 }
@@ -113,9 +115,6 @@ export default function GetSubscription() {
 
                 <div className={styles.itemRow}>
                   <div className={styles.itemLabel}>
-                    <div className={styles.itemIcon}>
-                      <IconWifi size={20} />
-                    </div>
                     <Stack gap={2}>
                       <Text className={styles.itemName}>JungleVPN subscription</Text>
                       <div className={styles.discountBadge}>Discount 100%</div>
@@ -163,6 +162,6 @@ export default function GetSubscription() {
           </Block>
         </Grid.Col>
       </Grid>
-    </Container>
+    </form>
   );
 }

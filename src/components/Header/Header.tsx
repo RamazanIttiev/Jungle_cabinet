@@ -1,9 +1,11 @@
-import { Box, Group, Image, Title } from '@mantine/core';
+import { Group, Image, Title } from '@mantine/core';
+import { Block } from '@/ui/Block/Block';
 import { AuthButtons } from './AuthButtons';
+import css from './header.module.css';
 
 export function Header() {
   return (
-    <Box className='header-wrapper' py='md' style={{ zIndex: 1 }}>
+    <Block className={css.container} radius={'lg'} px={0} p={'sm'}>
       <Group justify='space-between' px={{ base: 'md', sm: 'lg', md: 'xl' }}>
         <Group gap='xs'>
           <Image
@@ -11,8 +13,8 @@ export function Header() {
             fit='contain'
             src={'/assets/Logo.svg'}
             style={{
-              width: '32px',
-              height: '32px',
+              width: '64px',
+              height: '64px',
               flexShrink: 0,
             }}
           />
@@ -26,6 +28,6 @@ export function Header() {
           <AuthButtons />
         </Group>
       </Group>
-    </Box>
+    </Block>
   );
 }

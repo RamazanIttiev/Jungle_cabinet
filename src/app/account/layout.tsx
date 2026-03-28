@@ -1,4 +1,4 @@
-import { DirectionProvider, MantineProvider, mantineHtmlProps } from '@mantine/core';
+import { Container, DirectionProvider, MantineProvider, mantineHtmlProps } from '@mantine/core';
 import type { Metadata } from 'next';
 import { Fira_Mono, Montserrat, Unbounded, Vazirmatn } from 'next/font/google';
 import { getLocale } from 'next-intl/server';
@@ -12,8 +12,8 @@ import '@mantine/core/styles.layer.css';
 import '@mantine/dates/styles.layer.css';
 import '@mantine/notifications/styles.layer.css';
 import '@mantine/nprogress/styles.layer.css';
-import { Header } from '@/components/Header/Header';
 import { AuthProvider } from '@/components/AuthProvider/AuthProvider';
+import { Header } from '@/components/Header/Header';
 import { initDayjs } from '@/utils/initDayjs';
 
 initDayjs();
@@ -68,8 +68,10 @@ export default async function RootLayout({ children }: PropsWithChildren) {
           <DirectionProvider>
             <MantineProvider defaultColorScheme='dark' theme={theme}>
               <AuthProvider>
-                <Header />
-                {children}
+                <Container size={'sm'} p={24}>
+                  <Header />
+                  {children}
+                </Container>
               </AuthProvider>
             </MantineProvider>
           </DirectionProvider>
