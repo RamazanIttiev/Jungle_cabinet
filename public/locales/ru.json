@@ -1,0 +1,13 @@
+{
+    "main": {
+        "page": {
+            "component": {
+                "buy": "Приобрести подписку",
+                "no-sub": "У вас нет подписки",
+                "error-connect": "Ошибка подключения",
+                "error-parse-appconfig": "Ошибка обработки App-config",
+                "refresh": "Обновить"
+            }
+        }
+    }
+}

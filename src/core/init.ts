@@ -1,0 +1,15 @@
+/**
+ * Initializes the application and configures its dependencies.
+ * Telegram Mini App SDK has been removed — the app runs in a regular browser.
+ */
+export async function init(options: {
+    debug: boolean
+    eruda: boolean
+}): Promise<void> {
+    // Add Eruda if needed.
+    options.eruda &&
+        void import('eruda').then(({ default: eruda }) => {
+            eruda.init()
+            eruda.position({ x: window.innerWidth - 50, y: 0 })
+        })
+}
