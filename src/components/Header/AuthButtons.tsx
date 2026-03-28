@@ -2,15 +2,14 @@
 
 import { Button, Group } from '@mantine/core';
 import { usePathname, useRouter } from 'next/navigation';
-import { createClient } from '@/lib/supabase/client';
-import {useAuthStoreActions, useAuthStoreInfo} from '@/store/auth';
+import { login, signOut } from '@/app/account/login/actions';
+import { useAuthStoreActions, useAuthStoreInfo } from '@/store/auth';
 
 export function AuthButtons() {
   const { user, loading } = useAuthStoreInfo();
-  const {setUser} = useAuthStoreActions()
+  const { setUser } = useAuthStoreActions();
   const router = useRouter();
   const pathname = usePathname();
-  const supabase = createClient();
 
   if (loading) {
     return null; // Provide a skeleton or empty space
@@ -21,9 +20,7 @@ export function AuthButtons() {
   };
 
   const handleLogout = async () => {
-    await supabase.auth.signOut();
-    setUser(null);
-    router.push('/account/login');
+    await signOut();
   };
 
   if (user && pathname.includes('profile') ) {

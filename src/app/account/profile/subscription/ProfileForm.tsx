@@ -4,6 +4,7 @@ import { Button, Stack, TextInput } from '@mantine/core';
 import type { User } from '@supabase/supabase-js';
 import { useState, useEffect } from 'react';
 import { createClient } from '@/lib/supabase/client';
+import { signOut } from '@/app/account/login/actions';
 
 export function ProfileForm({
   user,
@@ -47,10 +48,8 @@ export function ProfileForm({
     setLoading(false);
   }
 
-  async function signOut() {
-    await supabase.auth.signOut();
-    // Redirecting directly via window.location safely clears all client state
-    window.location.href = '/';
+  async function handleSignOut() {
+    await signOut();
   }
 
   return (
@@ -72,7 +71,7 @@ export function ProfileForm({
         Update Profile
       </Button>
 
-      <Button fullWidth variant='light' color='red' onClick={signOut} disabled={loading}>
+      <Button fullWidth variant='light' color='red' onClick={handleSignOut} disabled={loading}>
         Sign Out
       </Button>
     </Stack>

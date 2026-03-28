@@ -21,10 +21,17 @@ export async function login(formData: FormData) {
   });
 
   if (error) {
-    console.log(`Login error: ${error}`);
-    redirect('/account/login?message=Could not authenticate user');
+    console.log(`Login error: ${error.message}`);
+    redirect(`/account/login?message=${error.message}`);
   }
 
   revalidatePath('/', 'layout');
   redirect(`/account/login/confirm?email=${email}&message=Enter OTP`);
+}
+
+export async function signOut() {
+  const supabase = await createClient();
+  await supabase.auth.signOut();
+  revalidatePath('/', 'layout');
+  redirect('/account');
 }

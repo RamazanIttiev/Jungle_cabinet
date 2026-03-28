@@ -3,7 +3,9 @@ import { type NextRequest, NextResponse } from 'next/server';
 
 export async function updateSession(request: NextRequest) {
   let supabaseResponse = NextResponse.next({
-    request,
+    request: {
+      headers: request.headers,
+    },
   });
 
   const supabase = createServerClient(
@@ -35,7 +37,15 @@ export async function updateSession(request: NextRequest) {
 
   // IMPORTANT: If you remove getClaims() and you use server-side rendering
   // with the Supabase client, your users may be randomly logged out.
-  await supabase.auth.getClaims();
+
+  const { data } = await supabase.auth.getClaims();
+
+  // Protect profile routes
+  if (!data && request.nextUrl.pathname.startsWith('/account/profile')) {
+    const url = request.nextUrl.clone();
+    url.pathname = '/account/login';
+    return NextResponse.redirect(url);
+  }
 
   return supabaseResponse;
 }
