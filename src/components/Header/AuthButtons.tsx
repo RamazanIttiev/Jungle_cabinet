@@ -3,10 +3,11 @@
 import { Button, Group } from '@mantine/core';
 import { usePathname, useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
-import { useAuthStoreInfo } from '@/store/auth';
+import {useAuthStoreActions, useAuthStoreInfo} from '@/store/auth';
 
 export function AuthButtons() {
   const { user, loading } = useAuthStoreInfo();
+  const {setUser} = useAuthStoreActions()
   const router = useRouter();
   const pathname = usePathname();
   const supabase = createClient();
@@ -21,10 +22,11 @@ export function AuthButtons() {
 
   const handleLogout = async () => {
     await supabase.auth.signOut();
+    setUser(null);
     router.push('/account/login');
   };
 
-  if (user) {
+  if (user && pathname.includes('profile') ) {
     return (
       <Group gap='xs'>
         <Button variant='outline' color='red' onClick={handleLogout}>

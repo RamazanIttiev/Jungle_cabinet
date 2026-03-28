@@ -16,7 +16,7 @@ export async function login(formData: FormData) {
   const { error } = await supabase.auth.signInWithOtp({
     email,
     options: {
-      emailRedirectTo: `${process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'}/account/auth/confirm`,
+      shouldCreateUser: false,
     },
   });
 
@@ -26,5 +26,5 @@ export async function login(formData: FormData) {
   }
 
   revalidatePath('/', 'layout');
-  redirect('/account/login?message=Check email to continue sign in process');
+  redirect(`/account/login/confirm?email=${email}&message=Enter OTP`);
 }
