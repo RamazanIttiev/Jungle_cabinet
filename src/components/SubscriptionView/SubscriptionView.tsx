@@ -277,32 +277,32 @@ export function SubscriptionView(props: { shortUuid: string }) {
     SUBSCRIPTION_INFO_BLOCK_RENDERERS[config.uiConfig.subscriptionInfoBlockType];
 
   return (
-    <Box style={{ position: 'relative', marginBottom: 20, padding: 0 }}>
+    <Box style={{ position: 'relative' }}>
       {appConfig?.isSnowflakeEnabled ? (
         <Snowfall style={{ position: 'fixed', zIndex: 2 }} speed={[0, 1]} />
       ) : (
         <AnimatedBackground />
       )}
-      <Container style={{ position: 'relative', marginBottom: 20 }} size='xl'>
-        <Stack style={{ zIndex: 2 }} gap='xl'>
-          {SubscriptionInfoBlockRenderer && <SubscriptionInfoBlockRenderer />}
+      {/*<Container style={{ position: 'relative', marginBottom: 20 }} size='xl'>*/}
+      <Stack style={{ zIndex: 2 }} gap='xl'>
+        {SubscriptionInfoBlockRenderer && <SubscriptionInfoBlockRenderer />}
 
-          {atLeastOnePlatformApp && (
-            <InstallationGuideConnector
-              BlockRenderer={BLOCK_RENDERERS[config.uiConfig.installationGuidesBlockType]}
-              hasPlatformApps={hasPlatformApps}
-              platform={osToPlatform(os)}
-            />
-          )}
-        </Stack>
-        <Center mt={20}>
-          <LanguagePicker
-            currentLang={currentLang}
-            locales={config.locales}
-            onLanguageChange={setLanguage}
+        {atLeastOnePlatformApp && (
+          <InstallationGuideConnector
+            BlockRenderer={BLOCK_RENDERERS[config.uiConfig.installationGuidesBlockType]}
+            hasPlatformApps={hasPlatformApps}
+            platform={osToPlatform(os)}
           />
-        </Center>
-      </Container>
+        )}
+      </Stack>
+      <Center mt={20}>
+        <LanguagePicker
+          currentLang={currentLang}
+          locales={config.locales}
+          onLanguageChange={setLanguage}
+        />
+      </Center>
+      {/*</Container>*/}
     </Box>
   );
 }

@@ -45,7 +45,7 @@ export default function ConfirmPage() {
   };
 
   return (
-    <Container size={'xs'} className={css.container}>
+    <Container size='xs' mt={100}>
       <form action={handleConfirm}>
         <Block>
           <Flex align={'center'} w={'max-content'} direction={'column'} gap={'md'} mx={'auto'}>
@@ -60,14 +60,27 @@ export default function ConfirmPage() {
               onChange={handleChange}
               oneTimeCode
             />
-            <Button size={'md'} type={'submit'} w={'100%'} disabled={!otp || otp.length < 8}>
+            <Button
+              size={'md'}
+              type={'submit'}
+              w={'100%'}
+              className={css.submit}
+              disabled={!otp || otp.length < 8}
+            >
               OTP
             </Button>
-            <Button variant='subtle' size='sm' onClick={handleResend} disabled={timer > 0} w='100%'>
+            <Button
+              variant='subtle'
+              size='sm'
+              c={'oklch(0.6009 0.043 129.98)'}
+              onClick={handleResend}
+              disabled={timer > 0}
+              w='100%'
+            >
               {timer > 0 ? `Resend in ${timer}s` : 'Resend OTP'}
             </Button>
             <Text c='dimmed' size='sm' className={css.hint}>
-              You have recieved an email with the code
+              You will recieved an email with the code to enter
             </Text>
           </Flex>
         </Block>
