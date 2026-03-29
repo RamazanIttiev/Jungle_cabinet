@@ -57,9 +57,8 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: PropsWithChildren) {
   const locale = await getLocale();
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const { data: claimsData } = await supabase.auth.getClaims();
+  const email = claimsData?.claims?.email ?? null;
 
   return (
     <html
@@ -72,7 +71,7 @@ export default async function RootLayout({ children }: PropsWithChildren) {
         <I18nProvider>
           <DirectionProvider>
             <MantineProvider defaultColorScheme='dark' theme={theme}>
-              <AuthProvider user={user}>
+              <AuthProvider initialEmail={email}>
                 <Container size={'sm'} p={24}>
                   <Header />
                   {children}

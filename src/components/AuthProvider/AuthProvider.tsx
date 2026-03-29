@@ -1,18 +1,27 @@
 'use client';
 
-import { createClient } from '@/lib/supabase/client';
-import { useAuthStoreActions } from '@/store/auth';
 import type { User } from '@supabase/supabase-js';
 import { useEffect } from 'react';
+import { createClient } from '@/lib/supabase/client';
+import { useAuthStoreActions } from '@/store/auth';
 
-export function AuthProvider({ children, user }: { children: React.ReactNode; user: User | null }) {
+export function AuthProvider({
+  children,
+  initialEmail,
+}: {
+  children: React.ReactNode;
+  initialEmail: string | null;
+}) {
   const { setUser, setLoading } = useAuthStoreActions();
   const supabase = createClient();
 
   useEffect(() => {
-    setUser(user);
+    if (initialEmail) {
+      // Set a partial user to speed up initial render if we have the email from claims
+      setUser({ email: initialEmail } as User);
+    }
     setLoading(false);
-  }, [user, setUser, setLoading]);
+  }, [initialEmail, setUser, setLoading]);
 
   useEffect(() => {
     const {

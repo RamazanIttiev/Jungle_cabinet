@@ -7,13 +7,13 @@ export async function GET(request: NextRequest) {
     const searchParams = request.nextUrl.searchParams;
     const configId = searchParams.get('id');
 
-    const filePath = path.join(process.cwd(), 'public', 'app-data.json');
+      const filePath = path.join(process.cwd(), 'public', 'app-data.json');
 
-    if (!fs.existsSync(filePath)) {
-      return NextResponse.json({ error: 'Config not found' }, { status: 404 });
-    }
+      if (!fs.existsSync(filePath)) {
+        return NextResponse.json({ error: 'Config not found' }, { status: 404 });
+      }
 
-    const fileContent = fs.readFileSync(filePath, 'utf-8');
+      const fileContent = fs.readFileSync(filePath, 'utf-8');
     const configs = JSON.parse(fileContent);
 
     if (configId) {
