@@ -1,4 +1,5 @@
 import { Group, Image, Title } from '@mantine/core';
+import Link from 'next/link';
 import { Block } from '@/ui/Block/Block';
 import { AuthButtons } from './AuthButtons';
 import css from './header.module.css';
@@ -8,17 +9,18 @@ export function Header() {
     <Block className={css.container} radius={'lg'} px={0} p={'sm'}>
       <Group justify='space-between' px={{ base: 'md', sm: 'lg', md: 'xl' }}>
         <Group gap='xs'>
-          <Image
-            alt='JungleVPN_logo'
-            fit='contain'
-            src={'/assets/Logo.svg'}
-            style={{
-              width: '64px',
-              height: '64px',
-              flexShrink: 0,
-            }}
-          />
-
+          <Link href={'/'}>
+            <Image
+              alt='JungleVPN_logo'
+              fit='contain'
+              src={'/assets/Logo.svg'}
+              style={{
+                width: '64px',
+                height: '64px',
+                flexShrink: 0,
+              }}
+            />
+          </Link>
           <Title c={'white'} fw={700} order={4} size='lg'>
             JungleVPN
           </Title>

@@ -14,7 +14,7 @@ export async function POST(request: Request) {
       url: CreateUserCommand.url,
       data: {
         uuid: crypto.randomUUID(),
-        // email: body.email,
+        email: body.email,
         expireAt,
         activeInternalSquads: squads,
         trafficLimitStrategy: 'MONTH',
@@ -22,7 +22,7 @@ export async function POST(request: Request) {
         username: crypto.randomUUID().slice(0, 8),
       },
     });
-
+    console.log(response);
     return new Response(
       JSON.stringify({
         ...response.data.response,
@@ -33,7 +33,7 @@ export async function POST(request: Request) {
       },
     );
   } catch (e: any) {
-    console.log(e.response.data.errors);
+    console.log(e.response);
     return new Response(
       JSON.stringify({
         message: 'Failed to create user',

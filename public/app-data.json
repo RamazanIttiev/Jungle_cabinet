@@ -1,10 +1,7 @@
 {
   "00000000-0000-0000-0000-000000000000": {
     "version": "1",
-    "locales": [
-      "ru",
-      "en"
-    ],
+    "locales": ["ru", "en"],
     "brandingSettings": {
       "title": "JungleVPN",
       "logoUrl": "https://in.thejungle.pro/service/assets/Logo.svg",
@@ -1119,10 +1116,7 @@
   },
   "8987872d-e491-432f-b5df-7932e8246cc4": {
     "version": "1",
-    "locales": [
-      "ru",
-      "en"
-    ],
+    "locales": ["ru", "en"],
     "brandingSettings": {
       "title": "🌴 JungleVPN",
       "logoUrl": "https://docs.rw/img/logo.svg",
@@ -1845,13 +1839,7 @@
   },
   "4676473d-f171-46ee-9a91-b6bc67bbb4ab": {
     "version": "1",
-    "locales": [
-      "en",
-      "ru",
-      "zh",
-      "fa",
-      "fr"
-    ],
+    "locales": ["en", "ru", "zh", "fa", "fr"],
     "brandingSettings": {
       "title": "Subscription",
       "logoUrl": "https://docs.rw/img/logo.svg",
@@ -4999,13 +4987,7 @@
   },
   "646e81c0-2278-4888-a5c7-964d5350591d": {
     "version": "1",
-    "locales": [
-      "en",
-      "ru",
-      "zh",
-      "fa",
-      "fr"
-    ],
+    "locales": ["en", "ru", "zh", "fa", "fr"],
     "brandingSettings": {
       "title": "Subscription",
       "logoUrl": "https://docs.rw/img/logo.svg",

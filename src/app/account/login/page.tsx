@@ -1,6 +1,7 @@
-import { Alert, Button, Container, Mark, TextInput, Title } from '@mantine/core';
+import { Alert, Container, Mark, TextInput, Title } from '@mantine/core';
 import { Block } from '@/ui/Block/Block';
 import { login } from './actions';
+import { SubmitButton } from './SubmitButton';
 import css from './login.module.css';
 
 export default async function LoginPage({
@@ -36,9 +37,7 @@ export default async function LoginPage({
             type='email'
             mb='md'
           />
-          <Button bg={'oklch(0.6009 0.043 129.98)'} fullWidth type='submit'>
-            Get Subscription
-          </Button>
+          <SubmitButton>Get Subscription</SubmitButton>
         </form>
       </Block>
     </Container>

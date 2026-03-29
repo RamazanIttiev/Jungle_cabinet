@@ -14,6 +14,7 @@ import '@mantine/notifications/styles.layer.css';
 import '@mantine/nprogress/styles.layer.css';
 import { AuthProvider } from '@/components/AuthProvider/AuthProvider';
 import { Header } from '@/components/Header/Header';
+import { createClient } from '@/lib/supabase/server';
 import { initDayjs } from '@/utils/initDayjs';
 
 initDayjs();
@@ -55,6 +56,10 @@ export const metadata: Metadata = {
 
 export default async function RootLayout({ children }: PropsWithChildren) {
   const locale = await getLocale();
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
 
   return (
     <html
@@ -67,7 +72,7 @@ export default async function RootLayout({ children }: PropsWithChildren) {
         <I18nProvider>
           <DirectionProvider>
             <MantineProvider defaultColorScheme='dark' theme={theme}>
-              <AuthProvider>
+              <AuthProvider user={user}>
                 <Container size={'sm'} p={24}>
                   <Header />
                   {children}

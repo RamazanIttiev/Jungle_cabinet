@@ -4,7 +4,7 @@ import { consola } from 'consola';
 
 export const getUser = async (
   email: string,
-): Promise<GetUserByEmailCommand.Response['response']> => {
+): Promise<GetUserByEmailCommand.Response['response'] | null> => {
   try {
     const baseUrl =
       typeof window !== 'undefined'
@@ -29,20 +29,21 @@ export const getUser = async (
       }
 
       if (errorBody?.message === 'Error get user') {
-        throw new AxiosError('Error get user', 'ERR_GET_USER');
+        console.log('Error get user', 'ERR_GET_USER');
       }
 
       if (res.status === 422) {
-        throw new Error(errorBody?.message ?? 'Users not found');
+        console.log(errorBody?.message ?? 'Users not found');
       }
       if (res.status === 400) {
-        throw new Error('Bad request');
+        console.log('Bad request');
       }
       if (res.status === 500) {
-        throw new Error('Connect to server');
+        console.log('Connect to server');
       }
 
-      throw new AxiosError('Error get user', 'ERR_GET_USER');
+      console.log('Error get user', 'ERR_GET_USER');
+      return null;
     }
   } catch (error) {
     consola.error('Failed to fetch user by email:', error);

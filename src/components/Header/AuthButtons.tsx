@@ -2,12 +2,11 @@
 
 import { Button, Group } from '@mantine/core';
 import { usePathname, useRouter } from 'next/navigation';
-import { login, signOut } from '@/app/account/login/actions';
-import { useAuthStoreActions, useAuthStoreInfo } from '@/store/auth';
+import { signOut } from '@/app/account/login/actions';
+import { useAuthStoreInfo } from '@/store/auth';
 
 export function AuthButtons() {
   const { user, loading } = useAuthStoreInfo();
-  const { setUser } = useAuthStoreActions();
   const router = useRouter();
   const pathname = usePathname();
 
@@ -23,7 +22,7 @@ export function AuthButtons() {
     await signOut();
   };
 
-  if (user && pathname.includes('profile') ) {
+  if (user) {
     return (
       <Group gap='xs'>
         <Button variant='outline' color='red' onClick={handleLogout}>
@@ -33,10 +32,10 @@ export function AuthButtons() {
     );
   }
 
-  if (pathname === '/account/login') return null;
+  if (pathname.includes('login')) return null;
 
   return (
-    <Button variant='filled' color='cyan' onClick={handleLogin}>
+    <Button variant='filled' onClick={handleLogin}>
       Log In
     </Button>
   );

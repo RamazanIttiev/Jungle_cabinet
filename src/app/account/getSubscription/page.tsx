@@ -1,11 +1,11 @@
 'use client';
 
-import { Grid, Input, Stack, Text, TextInput } from '@mantine/core';
+import { Badge, Button, Grid, Input, Stack, Text, TextInput } from '@mantine/core';
 import { IconArrowRight, IconCheck, IconMail } from '@tabler/icons-react';
 import { useRouter } from 'next/navigation';
 import { type FormEvent, useState } from 'react';
-import { createUser } from '@/api/createUser';
 import { getUser } from '@/api/getUser';
+import { createUser } from '@/api/user.server';
 import { Block } from '@/ui/Block/Block';
 import styles from './getSubscription.module.css';
 
@@ -117,7 +117,17 @@ export default function GetSubscription() {
                   <div className={styles.itemLabel}>
                     <Stack gap={2}>
                       <Text className={styles.itemName}>JungleVPN subscription</Text>
-                      <div className={styles.discountBadge}>Discount 100%</div>
+                      <Badge
+                        size='sm'
+                        variant='gradient'
+                        gradient={{
+                          from: 'oklch(0.6009 0.043 129.98)',
+                          to: 'rgb(26, 27, 30)',
+                          deg: 90,
+                        }}
+                      >
+                        Discount 100%
+                      </Badge>
                     </Stack>
                   </div>
                   <div className={styles.priceColumn}>
@@ -128,21 +138,16 @@ export default function GetSubscription() {
 
                 <div className={styles.divider} />
 
-                <button
-                  className={styles.submitButton}
-                  type='submit'
-                  onClick={handleSubmit}
-                  disabled={isLoading}
-                >
+                <Button size={'md'} type='submit' onClick={handleSubmit} disabled={isLoading}>
                   {isLoading ? (
                     <span className={styles.spinner} />
                   ) : (
                     <>
-                      Get subscription
+                      Get Subscription
                       <IconArrowRight size={20} stroke={2} />
                     </>
                   )}
-                </button>
+                </Button>
 
                 <Stack gap='md'>
                   <Text className={styles.featuresTitle}>Included in the subscription</Text>

@@ -3,7 +3,7 @@ import type { PropsWithChildren } from 'react';
 
 type Props = PropsWithChildren & PaperProps;
 
-export const Block = ({ children, shadow = 'md', radius = 'xl', p = 'xl', ...props }: Props) => {
+export const Block = ({ children, shadow = 'md', radius = 'xl', p = 'lg', ...props }: Props) => {
   return (
     <Paper
       {...props}

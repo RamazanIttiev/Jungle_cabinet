@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation';
-import { getUser } from '@/api/getUser';
+import { createUser, getUser } from '@/api/user.server';
 import { SubscriptionView } from '@/components/SubscriptionView/SubscriptionView';
 import { createClient } from '@/lib/supabase/server';
 
@@ -11,8 +11,20 @@ export default async function ProfilePage() {
     return redirect('/account/login');
   }
 
-  const remnaUser = await getUser(claimsData?.claims.email);
-  const shortUuid = remnaUser[0]?.shortUuid;
+  const email = claimsData.claims.email;
+  const existingUsers = await getUser(email);
 
-  return <SubscriptionView shortUuid={shortUuid} />;
+  let user = null;
+
+  if (existingUsers && existingUsers.length > 0) {
+    user = existingUsers[0];
+  } else {
+    user = await createUser(email);
+  }
+
+  if (!user?.shortUuid) {
+    return redirect('/account/login?message=Failed to retrieve or create user profile.');
+  }
+
+  return <SubscriptionView shortUuid={user.shortUuid} />;
 }

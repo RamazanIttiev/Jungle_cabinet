@@ -1,3 +1,4 @@
+import { Box } from '@mantine/core';
 import { SubscriptionView } from '@/components/SubscriptionView/SubscriptionView';
 
 type Props = {
@@ -7,5 +8,9 @@ type Props = {
 export default async function Home({ params }: Props) {
   const { shortUuid } = await params;
 
-  return <SubscriptionView shortUuid={shortUuid} />;
+  return (
+    <Box mt={36}>
+      <SubscriptionView shortUuid={shortUuid} />
+    </Box>
+  );
 }

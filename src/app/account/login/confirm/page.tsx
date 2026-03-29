@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, Container, Flex, PinInput, Text, Title } from '@mantine/core';
+import { Box, Button, Flex, PinInput, Text, Title } from '@mantine/core';
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { confirm, resend } from '@/app/account/login/confirm/action';
@@ -45,16 +45,18 @@ export default function ConfirmPage() {
   };
 
   return (
-    <Container size='xs' mt={100}>
+    <Box w={'fit-content'} m={'100px auto'}>
       <form action={handleConfirm}>
         <Block>
-          <Flex align={'center'} w={'max-content'} direction={'column'} gap={'md'} mx={'auto'}>
+          <Flex direction={'column'} gap={'md'}>
             <Title order={1} className={css.title}>
-              Enter the code here!
+              Login
             </Title>
             <PinInput
               size='md'
-              length={8}
+              gap={'xs'}
+              length={6}
+              m={'auto'}
               type='number'
               value={otp}
               onChange={handleChange}
@@ -64,14 +66,18 @@ export default function ConfirmPage() {
               size={'md'}
               type={'submit'}
               w={'100%'}
+              maw={300}
+              m={'auto'}
               className={css.submit}
-              disabled={!otp || otp.length < 8}
+              disabled={!otp || otp.length < 6}
             >
-              OTP
+              Login
             </Button>
             <Button
               variant='subtle'
               size='sm'
+              maw={300}
+              m={'auto'}
               c={'oklch(0.6009 0.043 129.98)'}
               onClick={handleResend}
               disabled={timer > 0}
@@ -79,12 +85,12 @@ export default function ConfirmPage() {
             >
               {timer > 0 ? `Resend in ${timer}s` : 'Resend OTP'}
             </Button>
-            <Text c='dimmed' size='sm' className={css.hint}>
+            <Text c='dimmed' size='xs' className={css.hint}>
               You will recieved an email with the code to enter
             </Text>
           </Flex>
         </Block>
       </form>
-    </Container>
+    </Box>
   );
 }

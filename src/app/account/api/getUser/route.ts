@@ -16,12 +16,22 @@ export async function POST(request: Request) {
       },
     });
 
+    if (response.data.response.length === 0) {
+      return new Response(
+        JSON.stringify({
+          message: 'User not found',
+          status: 422,
+        }),
+        {
+          status: 422,
+        },
+      );
+    }
+
     return new Response(
-      JSON.stringify({
-        ...response.data.response,
-      }),
+      JSON.stringify(response.data.response),
       {
-        status: 201,
+        status: 200,
       },
     );
   } catch (e: any) {
