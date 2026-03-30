@@ -50,8 +50,11 @@ const unbounded = Unbounded({
 });
 
 export const metadata: Metadata = {
-  title: 'Subscription Mini App',
-  description: 'Subscription Mini App',
+  title: 'JungleVPN',
+  description: 'JungleVPN - The Jungle Cabinet',
+  icons: {
+    icon: '/assets/Logo.svg',
+  },
 };
 
 export default async function RootLayout({ children }: PropsWithChildren) {
