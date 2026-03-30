@@ -31,7 +31,7 @@ function detectLanguage(
 
 const initialState: IState = {
   config: null,
-  currentLang: 'en',
+  currentLang: 'ru',
   isConfigLoaded: false,
 };
 

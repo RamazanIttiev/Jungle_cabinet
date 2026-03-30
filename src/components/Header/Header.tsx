@@ -2,6 +2,7 @@ import { Group, Image, Title } from '@mantine/core';
 import Link from 'next/link';
 import { Block } from '@/ui/Block/Block';
 import { AuthButtons } from './AuthButtons';
+import { LanguageSwitcher } from './LanguageSwitcher';
 import css from './header.module.css';
 
 export function Header() {
@@ -26,7 +27,8 @@ export function Header() {
           </Title>
         </Group>
 
-        <Group gap='xs'>
+        <Group gap='md'>
+          <LanguageSwitcher />
           <AuthButtons />
         </Group>
       </Group>

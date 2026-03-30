@@ -2,6 +2,7 @@
 
 import { Button, Group } from '@mantine/core';
 import { usePathname, useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import { signOut } from '@/app/account/login/actions';
 import { useAuthStoreInfo } from '@/store/auth';
 
@@ -9,6 +10,7 @@ export function AuthButtons() {
   const { user, loading } = useAuthStoreInfo();
   const router = useRouter();
   const pathname = usePathname();
+  const t = useTranslations();
 
   if (loading) {
     return null; // Provide a skeleton or empty space
@@ -26,7 +28,7 @@ export function AuthButtons() {
     return (
       <Group gap='xs'>
         <Button variant='outline' color='red' onClick={handleLogout}>
-          Logout
+          {t('header.logout')}
         </Button>
       </Group>
     );
@@ -36,7 +38,7 @@ export function AuthButtons() {
 
   return (
     <Button variant='filled' onClick={handleLogin}>
-      Log In
+      {t('header.login')}
     </Button>
   );
 }

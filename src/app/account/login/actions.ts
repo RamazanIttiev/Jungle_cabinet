@@ -25,7 +25,6 @@ export async function login(formData: FormData) {
     redirect(`/account/login?message=${error.message}`);
   }
 
-  revalidatePath('/', 'layout');
   redirect(`/account/login/confirm?email=${email}&message=Enter OTP`);
 }
 

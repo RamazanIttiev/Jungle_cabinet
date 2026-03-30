@@ -2,6 +2,7 @@
 
 import { Box, Button, Flex, PinInput, Text, Title } from '@mantine/core';
 import { useSearchParams } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { confirm, resend } from '@/app/account/login/confirm/action';
 import { Block } from '@/ui/Block/Block';
@@ -12,6 +13,7 @@ export default function ConfirmPage() {
   const email = searchParams.get('email');
   const [otp, setOtp] = useState<string | undefined>(undefined);
   const [timer, setTimer] = useState(0);
+  const t = useTranslations();
 
   useEffect(() => {
     if (timer > 0) {
@@ -50,7 +52,7 @@ export default function ConfirmPage() {
         <Block>
           <Flex direction={'column'} gap={'md'}>
             <Title order={1} className={css.title}>
-              Login
+              {t('confirm.title')}
             </Title>
             <PinInput
               size='md'
@@ -71,7 +73,7 @@ export default function ConfirmPage() {
               className={css.submit}
               disabled={!otp || otp.length < 6}
             >
-              Login
+              {t('confirm.submit')}
             </Button>
             <Button
               variant='subtle'
@@ -83,10 +85,10 @@ export default function ConfirmPage() {
               disabled={timer > 0}
               w='100%'
             >
-              {timer > 0 ? `Resend in ${timer}s` : 'Resend OTP'}
+              {timer > 0 ? t('confirm.resend_in', { timer }) : t('confirm.resend_otp')}
             </Button>
             <Text c='dimmed' size='xs' className={css.hint}>
-              You will recieved an email with the code to enter
+              {t('confirm.hint')}
             </Text>
           </Flex>
         </Block>

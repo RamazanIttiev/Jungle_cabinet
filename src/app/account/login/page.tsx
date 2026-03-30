@@ -1,8 +1,9 @@
-import { Alert, Container, Mark, TextInput, Title } from '@mantine/core';
+import { Alert, Container, TextInput, Title } from '@mantine/core';
+import { getTranslations } from 'next-intl/server';
 import { Block } from '@/ui/Block/Block';
 import { login } from './actions';
-import { SubmitButton } from './SubmitButton';
 import css from './login.module.css';
+import { SubmitButton } from './SubmitButton';
 
 export default async function LoginPage({
   searchParams,
@@ -10,15 +11,13 @@ export default async function LoginPage({
   searchParams: Promise<{ message?: string }>;
 }) {
   const { message } = await searchParams;
+  const t = await getTranslations();
 
   return (
     <Container size='xs' mt={100}>
       <Block radius='md' p='xl'>
         <Title order={1} className={css.title} ta='center' mb='xs'>
-          Get lost in the{'  '}
-          <Mark color='#78866b' fs='italic'>
-            Jungle
-          </Mark>
+          {t('login.title')}
         </Title>
 
         {message && (
@@ -29,15 +28,15 @@ export default async function LoginPage({
 
         <form action={login}>
           <TextInput
-            label='Email'
+            label={t('login.email_label')}
             name='email'
             className={css.input}
-            placeholder='Your email'
+            placeholder={t('login.email_placeholder')}
             required
             type='email'
             mb='md'
           />
-          <SubmitButton>Get Subscription</SubmitButton>
+          <SubmitButton>{t('login.submit')}</SubmitButton>
         </form>
       </Block>
     </Container>

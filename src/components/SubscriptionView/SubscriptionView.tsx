@@ -197,11 +197,11 @@ export function SubscriptionView(props: { shortUuid: string }) {
           <Stack gap='xl'>
             <Title style={{ textAlign: 'center' }} order={4}>
               {errorConnect === 'ERR_FATCH_USER'
-                ? 'Error get user'
+                ? t('main.page.component.ERR_FATCH_USER')
                 : errorConnect === 'ERR_GET_SUB_LINK'
-                  ? 'Error get sub link'
+                  ? t('main.page.component.ERR_GET_SUB_LINK')
                   : errorConnect === 'ERR_PARSE_APPCONFIG'
-                    ? 'Error parsing app config'
+                    ? t('main.page.component.ERR_PARSE_APPCONFIG')
                     : JSON.stringify(errorConnect)}
             </Title>
             <ErrorConnection />
@@ -224,7 +224,7 @@ export function SubscriptionView(props: { shortUuid: string }) {
       >
         <Container size='xl'>
           <Title style={{ textAlign: 'center' }} order={4}>
-            Missing subscription ID. Please provide ?id=YOUR_SHORT_UUID in the URL.
+            {t('main.page.component.missing_id')}
           </Title>
         </Container>
       </Box>
@@ -295,13 +295,6 @@ export function SubscriptionView(props: { shortUuid: string }) {
           />
         )}
       </Stack>
-      <Center mt={20}>
-        <LanguagePicker
-          currentLang={currentLang}
-          locales={config.locales}
-          onLanguageChange={setLanguage}
-        />
-      </Center>
       {/*</Container>*/}
     </Box>
   );

@@ -3,6 +3,7 @@
 import { Badge, Button, Grid, Input, Stack, Text, TextInput } from '@mantine/core';
 import { IconArrowRight, IconCheck, IconMail } from '@tabler/icons-react';
 import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import { type FormEvent, useState } from 'react';
 import { getUser } from '@/api/getUser';
 import { createUser } from '@/api/user.server';
@@ -11,6 +12,7 @@ import styles from './getSubscription.module.css';
 
 export default function GetSubscription() {
   const router = useRouter();
+  const t = useTranslations('getSubscription');
   const [email, setEmail] = useState('');
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -24,12 +26,12 @@ export default function GetSubscription() {
     setError('');
 
     if (!email.trim()) {
-      setError('Please enter your email address');
+      setError(t('error_empty_email'));
       return;
     }
 
     if (!validateEmail(email)) {
-      setError('Please enter a valid email address');
+      setError(t('error_invalid_email'));
       return;
     }
 
@@ -48,17 +50,13 @@ export default function GetSubscription() {
         return;
       }
     } catch (err) {
-      setError('Failed to create subscription. Please try again.');
+      setError(t('error_failed_to_create'));
     } finally {
       setIsLoading(false);
     }
   };
 
-  const features = [
-    'VPN for all your devices',
-    'Unlimited traffic. Fast servers',
-    'Friendly support 24/7',
-  ];
+  const features = [t('feature_devices'), t('feature_traffic'), t('feature_support')];
 
   return (
     <form className={styles.form}>
@@ -76,17 +74,17 @@ export default function GetSubscription() {
           <Block>
             <Stack gap='xs'>
               <Text size='md' fw={500}>
-                Enter the email for your JungleVPN account
+                {t('enter_email')}
               </Text>
               <TextInput
                 type='email'
                 size='md'
-                placeholder='example@gmail.com'
+                placeholder={t('email_placeholder')}
                 error={error}
                 value={email}
                 required
                 inputWrapperOrder={['label', 'input', 'error', 'description']}
-                description={'Needed to manage your subscription'}
+                description={t('email_description')}
                 rightSection={
                   email !== '' ? <Input.ClearButton onClick={() => setEmail('')} /> : undefined
                 }
@@ -111,12 +109,12 @@ export default function GetSubscription() {
           <Block>
             <Stack gap='xl'>
               <div className={styles.orderSummary}>
-                <Text className={styles.summaryTitle}>Your order</Text>
+                <Text className={styles.summaryTitle}>{t('order_summary')}</Text>
 
                 <div className={styles.itemRow}>
                   <div className={styles.itemLabel}>
                     <Stack gap={2}>
-                      <Text className={styles.itemName}>JungleVPN subscription</Text>
+                      <Text className={styles.itemName}>{t('item_name')}</Text>
                       <Badge
                         size='sm'
                         variant='gradient'
@@ -126,7 +124,7 @@ export default function GetSubscription() {
                           deg: 90,
                         }}
                       >
-                        Discount 100%
+                        {t('discount')}
                       </Badge>
                     </Stack>
                   </div>
@@ -143,14 +141,14 @@ export default function GetSubscription() {
                     <span className={styles.spinner} />
                   ) : (
                     <>
-                      Get Subscription
+                      {t('submit_button')}
                       <IconArrowRight size={20} stroke={2} />
                     </>
                   )}
                 </Button>
 
                 <Stack gap='md'>
-                  <Text className={styles.featuresTitle}>Included in the subscription</Text>
+                  <Text className={styles.featuresTitle}>{t('features_title')}</Text>
                   <div className={styles.featuresList}>
                     {features.map((feature) => (
                       <div key={feature} className={styles.featureItem}>
