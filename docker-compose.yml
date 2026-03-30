@@ -1,0 +1,12 @@
+services:
+  jungle-cabinet:
+    build: .
+    container_name: jungle-cabinet
+    hostname: jungle-cabinet
+    env_file:
+      - .env
+    restart: always
+    volumes:
+      - ./app-config.json:/app/public/assets/app-config.json
+    ports:
+      - '127.0.0.1:3030:3030'

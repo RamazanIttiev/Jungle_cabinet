@@ -1,4 +1,4 @@
-FROM node:18-alpine AS base
+FROM node:20-alpine AS base
 
 # Install dependencies only when needed
 FROM base AS deps
@@ -57,7 +57,7 @@ USER root
 RUN chown -R nextjs:nodejs /app
 USER nextjs
 
-ARG DEFAULT_PORT=3020
+ARG DEFAULT_PORT=3030
 ENV PORT=${APP_PORT:-$DEFAULT_PORT}
 EXPOSE ${PORT}
 
